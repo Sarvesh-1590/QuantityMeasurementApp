@@ -1,10 +1,9 @@
 package com.quantitymeasurement;
 
 /**
- * Standalone enum for Length Units.
- * Responsible for conversion to and from the base unit (Feet).
+ * Refactored LengthUnit enum implementing IMeasurable.
  */
-public enum LengthUnit {
+public enum LengthUnit implements IMeasurable {
     FEET(1.0),
     INCHES(1.0 / 12.0),
     YARDS(3.0),
@@ -16,21 +15,23 @@ public enum LengthUnit {
         this.conversionFactor = conversionFactor;
     }
 
+    @Override
     public double getConversionFactor() {
         return conversionFactor;
     }
 
-    /**
-     * Converts a value in this unit to the base unit (Feet).
-     */
+    @Override
     public double convertToBaseUnit(double value) {
         return value * conversionFactor;
     }
 
-    /**
-     * Converts a base unit value (Feet) to this unit.
-     */
+    @Override
     public double convertFromBaseUnit(double baseValue) {
         return baseValue / conversionFactor;
+    }
+
+    @Override
+    public String getUnitName() {
+        return this.name();
     }
 }
